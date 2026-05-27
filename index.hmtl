@@ -1,10 +1,460 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-    <title>Meu SaaS</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindset - SaaS de Produtividade Gamificada</title>
+    <!-- Tailwind CSS CDN para estilização premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Desenvolvimento de scripts do Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Ajustes finos de scroll e animações nativas */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #16161D; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
 </head>
-<body>
-    <h1>Primeiro Projeto SaaS 🚀</h1>
-    <p>Projeto em desenvolvimento...</p>
+<body class="bg-[#0F0F12] text-slate-100 font-sans h-screen overflow-hidden flex">
+
+    <!-- NOTIFICAÇÃO DE LEVEL UP / XP -->
+    <div id="notification" class="fixed top-6 right-6 z-50 bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-4 rounded-xl shadow-2xl border border-purple-400 hidden transition-all duration-300 transform translate-y-[-20px]">
+        <div class="flex items-center gap-3">
+            <i data-lucide="award" class="text-yellow-300 w-6 h-6"></i>
+            <span id="notification-text" class="font-bold"></span>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-[#16161D] border-r border-slate-800 flex flex-col justify-between p-4">
+        <div>
+            <!-- Logo -->
+            <div class="flex items-center gap-3 px-2 py-4 mb-8">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/20">
+                    <i data-lucide="award" class="w-5 h-5 text-white"></i>
+                </div>
+                <span class="text-xl font-black tracking-wider bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">MINDSET</span>
+            </div>
+
+            <!-- Navegação -->
+            <nav class="space-y-1">
+                <button onclick="switchTab('dashboard')" id="btn-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all bg-purple-600/10 text-purple-400 border border-purple-500/20">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Visão Geral
+                </button>
+                <button onclick="switchTab('kanban')" id="btn-kanban" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 hover:text-slate-200">
+                    <i data-lucide="trello" class="w-4 h-4"></i> Kanban de Estudos
+                </button>
+                <button onclick="switchTab('timer')" id="btn-timer" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 hover:text-slate-200">
+                    <i data-lucide="timer" class="w-4 h-4"></i> Pomodoro / Foco
+                </button>
+            </nav>
+        </div>
+
+        <!-- Perfil Footer -->
+        <div class="p-3 bg-slate-800/30 rounded-xl border border-slate-800/50 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-lg bg-purple-900/50 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                <i data-lucide="user" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-slate-200">Dev Alex</h4>
+                <span id="user-role-badge" class="text-xs text-purple-400 font-mono">Nível 1 Dev</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+        
+        <!-- HEADER GLOBAL -->
+        <header class="h-20 bg-[#16161D]/50 border-b border-slate-800/80 px-8 flex items-center justify-between backdrop-blur-md">
+            <div class="flex items-center gap-6 w-full max-w-xl">
+                <div class="bg-purple-900/30 px-4 py-1.5 rounded-full border border-purple-500/30 flex items-center gap-2">
+                    <span class="text-xs uppercase font-bold tracking-widest text-purple-400">Nível</span>
+                    <span id="header-level" class="text-lg font-black text-white">1</span>
+                </div>
+                
+                <div class="flex-1">
+                    <div class="flex justify-between text-xs font-mono text-slate-400 mb-1">
+                        <span>Progresso de XP</span>
+                        <span id="header-xp-text" class="text-purple-400">450 / 1000 XP</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-[1px] border border-slate-700/50">
+                        <div id="header-xp-bar" class="h-full bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 45%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-sm font-medium text-slate-400 bg-slate-800/40 px-4 py-2 rounded-xl border border-slate-800">
+                Status: <span class="text-emerald-400 font-bold">Online 🔥</span>
+            </div>
+        </header>
+
+        <!-- CONTEÚDO DAS TELAS -->
+        <main class="flex-1 overflow-y-auto p-8 bg-[#0F0F12]">
+            
+            <!-- TELA 1: DASHBOARD -->
+            <div id="tab-dashboard" class="tab-content active space-y-8 max-w-6xl mx-auto">
+                <div>
+                    <h1 class="text-3xl font-extrabold tracking-tight">Bem-vindo ao seu Mindset</h1>
+                    <p class="text-slate-400 text-sm mt-1">Sua consistência é sua maior habilidade hoje.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+                    <div class="bg-[#16161D] border border-slate-800 p-5 rounded-2xl flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-blue-500/10 text-blue-400"><i data-lucide="clock"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium">Horas Estudadas</p>
+                            <p id="dash-hours" class="text-2xl font-bold font-mono">24h</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#16161D] border border-slate-800 p-5 rounded-2xl flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-purple-500/10 text-purple-400"><i data-lucide="award"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium">Total de XP</p>
+                            <p id="dash-xp" class="text-2xl font-bold font-mono">450 XP</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#16161D] border border-slate-800 p-5 rounded-2xl flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-orange-500/10 text-orange-400"><i data-lucide="flame"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium">Ofensiva</p>
+                            <p class="text-2xl font-bold font-mono">5 Dias</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#16161D] border border-slate-800 p-5 rounded-2xl flex items-center gap-4">
+                        <div class="p-3 rounded-xl bg-emerald-500/10 text-emerald-400"><i data-lucide="check-circle"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-400 font-medium">Concluídos</p>
+                            <p id="dash-completed" class="text-2xl font-bold font-mono">8</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="bg-[#16161D] border border-slate-800 p-6 rounded-2xl lg:col-span-2">
+                        <div class="mb-6">
+                            <h3 class="font-bold text-slate-200 text-base">Evolução de Foco Semanal</h3>
+                        </div>
+                        <div class="h-36 flex items-end justify-between px-2 pt-4 gap-3">
+                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-purple-600 rounded-t-md" style="height: 60px"></div><span class="text-xs text-slate-400">Seg</span></div>
+                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-purple-600 rounded-t-md" style="height: 110px"></div><span class="text-xs text-slate-400">Ter</span></div>
+                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-purple-600 rounded-t-md" style="height: 45px"></div><span class="text-xs text-slate-400">Qua</span></div>
+                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-purple-500 rounded-t-md" style="height: 130px"></div><span class="text-xs text-slate-400">Qui</span></div>
+                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-purple-600 rounded-t-md" style="height: 90px"></div><span class="text-xs text-slate-400">Sex</span></div>
+                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-slate-700 rounded-t-md" style="height: 20px"></div><span class="text-xs text-slate-400">Sáb</span></div>
+                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-slate-700 rounded-t-md" style="height: 40px"></div><span class="text-xs text-slate-400">Dom</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#16161D] border border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-200 text-base mb-4">Habilidades & Foco</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-slate-800 text-slate-300 text-xs px-3 py-1.5 rounded-xl border border-slate-700">🚀 React</span>
+                                <span class="bg-slate-800 text-slate-300 text-xs px-3 py-1.5 rounded-xl border border-slate-700">🚀 TypeScript</span>
+                                <span class="bg-slate-800 text-slate-300 text-xs px-3 py-1.5 rounded-xl border border-slate-700">🚀 Node.js</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-400 flex justify-between">
+                            <span>Foco Primário:</span>
+                            <span class="text-purple-400 font-bold">Frontend Tech</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TELA 2: KANBAN -->
+            <div id="tab-kanban" class="tab-content space-y-6 h-full flex flex-col">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-2xl font-bold">Quadro Kanban de Estudos</h1>
+                        <p class="text-slate-400 text-xs mt-0.5">Avance os cards até "Dominado" para somar XP em tempo real.</p>
+                    </div>
+                    <button onclick="createNewCard()" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Adicionar Card
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 flex-1 items-start overflow-x-auto pb-4" id="kanban-grid">
+                    <!-- Colunas populadas via JS -->
+                </div>
+            </div>
+
+            <!-- TELA 3: POMODORO -->
+            <div id="tab-timer" class="tab-content max-w-2xl mx-auto space-y-8">
+                <div>
+                    <h1 class="text-2xl font-bold">Laboratório de Foco</h1>
+                    <p class="text-slate-400 text-xs">Acompanhe seus ciclos e pontue suas horas de dedicação técnica.</p>
+                </div>
+
+                <div class="bg-[#16161D] border border-slate-800 rounded-3xl p-8 text-center shadow-xl">
+                    <div class="inline-flex bg-slate-800/50 p-1 rounded-xl border border-slate-800 mb-8">
+                        <button onclick="setTimerMode('focus')" id="mode-focus" class="px-4 py-2 rounded-lg text-xs font-bold transition-all bg-purple-600 text-white">Modo Foco (25m)</button>
+                        <button onclick="setTimerMode('break')" id="mode-break" class="px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-400">Pausa Curta (5m)</button>
+                    </div>
+
+                    <div id="timer-display" class="text-7xl font-black font-mono tracking-tighter text-white mb-6">25:00</div>
+
+                    <div class="max-w-xs mx-auto mb-8">
+                        <select id="timer-select-subject" class="w-full bg-[#1C1C24] border border-slate-800 text-slate-300 text-xs rounded-xl p-2.5 focus:outline-none focus:border-purple-500">
+                            <option value="Estudos Gerais">-- Selecione a matéria alvo --</option>
+                        </select>
+                    </div>
+
+                    <div class="flex justify-center items-center gap-4">
+                        <button onclick="toggleTimer()" id="btn-play-pause" class="p-4 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-bold transition-all transform hover:scale-105">
+                            <i data-lucide="play" class="w-6 h-6 fill-white"></i>
+                        </button>
+                        <button onclick="resetTimer()" class="p-3.5 bg-slate-800 hover:bg-slate-700 text-slate-400 rounded-full transition-all">
+                            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-[#16161D] border border-slate-800 rounded-2xl p-6">
+                    <h3 class="font-bold text-sm text-slate-300 mb-4 flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-4 h-4 text-purple-400"></i> Histórico de Sessões
+                    </h3>
+                    <div id="timer-history-list" class="space-y-3 text-xs">
+                        <!-- Gerado por JS -->
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- REGRAS DE NEGÓCIO E GERENCIAMENTO DE ESTADO EM JAVASCRIPT -->
+    <script>
+        // --- ESTADO INICIAL ---
+        let user = JSON.parse(localStorage.getItem('m_user')) || {
+            level: 1, xp: 450, xpNeeded: 1000, totalHours: 24, cardsCompleted: 8
+        };
+
+        let tasks = JSON.parse(localStorage.getItem('m_tasks')) || [
+            { id: '1', title: 'Aprender Context API', desc: 'Entender gerenciamento de estado global profundo.', cat: 'React', priority: 'Alta', xp: 150, status: 'Para Estudar' },
+            { id: '2', title: 'Configurar Prisma ORM', desc: 'Modelar tabelas do banco e rodar migrations.', cat: 'Node.js', priority: 'Média', xp: 200, status: 'Estudando' },
+            { id: '3', title: 'CSS Grid vs Flexbox', desc: 'Dominar layouts responsivos complexos.', cat: 'UI Design', priority: 'Baixa', xp: 100, status: 'Aprendido' }
+        ];
+
+        const columns = ['Para Estudar', 'Estudando', 'Aprendido', 'Dominado'];
+
+        // --- NAVEGAÇÃO DE ABAS ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                el.classList.remove('bg-purple-600/10', 'text-purple-400', 'border', 'border-purple-500/20');
+                el.classList.add('text-slate-400');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.add('bg-purple-600/10', 'text-purple-400', 'border', 'border-purple-500/20');
+            activeBtn.classList.remove('text-slate-400');
+        }
+
+        // --- SISTEMA ATUALIZADOR DE INTERFACE ---
+        function updateUI() {
+            localStorage.setItem('m_user', JSON.stringify(user));
+            localStorage.setItem('m_tasks', JSON.stringify(tasks));
+
+            // Elementos Globais / Header
+            document.getElementById('header-level').innerText = user.level;
+            document.getElementById('user-role-badge').innerText = `Nível ${user.level} Dev`;
+            document.getElementById('header-xp-text').innerText = `${user.xp} / ${user.xpNeeded} XP`;
+            document.getElementById('header-xp-bar').style.width = `${(user.xp / user.xpNeeded) * 100}%`;
+
+            // Dashboard
+            document.getElementById('dash-hours').innerText = `${user.totalHours.toFixed(1)}h`;
+            document.getElementById('dash-xp').innerText = `${user.xp + ((user.level - 1) * 1000)} XP`;
+            document.getElementById('dash-completed').innerText = user.cardsCompleted;
+
+            renderKanban();
+            populateTimerDropdown();
+        }
+
+        // --- RENDERIZADOR DO KANBAN ---
+        function renderKanban() {
+            const container = document.getElementById('kanban-grid');
+            container.innerHTML = '';
+
+            columns.forEach(col => {
+                const colTasks = tasks.filter(t => t.status === col);
+                let htmlCards = '';
+
+                colTasks.forEach(task => {
+                    let nextButtons = '';
+                    columns.forEach(c => {
+                        if (c !== col) {
+                            nextButtons += `<button onclick="moveTask('${task.id}', '${c}')" class="text-[10px] bg-slate-800 hover:bg-purple-600/30 text-slate-400 hover:text-purple-400 px-1.5 py-1 rounded font-mono transition-all">→ ${c.split(' ')[0]}</button>`;
+                        }
+                    });
+
+                    htmlCards += `
+                        <div class="bg-[#1C1C24] border border-slate-800 p-4 rounded-xl shadow-md group relative">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-[10px] font-bold uppercase bg-slate-800 px-2 py-0.5 rounded text-slate-400">${task.cat}</span>
+                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${task.priority === 'Alta' ? 'bg-rose-500/10 text-rose-400' : 'bg-amber-500/10 text-amber-400'}">${task.priority}</span>
+                            </div>
+                            <h4 class="font-bold text-sm text-slate-200">${task.title}</h4>
+                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">${task.desc}</p>
+                            <div class="mt-4 pt-3 border-t border-slate-800/60 flex justify-between items-center">
+                                <span class="text-xs font-mono font-bold text-purple-400 bg-purple-500/5 px-2 py-0.5 rounded border border-purple-500/10">+${task.xp} XP</span>
+                                <div class="flex gap-1">${nextButtons}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="bg-[#16161D] border border-slate-800/80 p-4 rounded-2xl flex flex-col max-h-[70vh] min-w-[240px]">
+                        <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-800/60">
+                            <h3 class="font-bold text-sm text-slate-300">${col}</h3>
+                            <span class="text-xs font-mono font-bold text-slate-500 bg-slate-800 px-2 py-0.5 rounded-md">${colTasks.length}</span>
+                        </div>
+                        <div class="space-y-3 overflow-y-auto pr-1 flex-1">${htmlCards || '<div class="text-center py-6 text-xs text-slate-600 border border-dashed border-slate-800 rounded-xl">Vazio</div>'}</div>
+                    </div>
+                `;
+            });
+            lucide.createIcons(); // Recarrega os ícones dinâmicos
+        }
+
+        // --- SISTEMA DE MOVIMENTAÇÃO GAMIFICADO ---
+        function moveTask(id, newStatus) {
+            const taskIndex = tasks.findIndex(t => t.id === id);
+            if (taskIndex === -1) return;
+
+            const oldStatus = tasks[taskIndex].status;
+            tasks[taskIndex].status = newStatus;
+
+            // Se for movido para Dominado dispara a recompensa
+            if (newStatus === 'Dominado' && oldStatus !== 'Dominado') {
+                user.xp += tasks[taskIndex].xp;
+                user.cardsCompleted += 1;
+
+                if (user.xp >= user.xpNeeded) {
+                    user.xp -= user.xpNeeded;
+                    user.level += 1;
+                    triggerToast(`✨ LEVEL UP! Você evoluiu para o Nível ${user.level}! ✨`);
+                } else {
+                    triggerToast(`🎉 +${tasks[taskIndex].xp} XP Conquistados!`);
+                }
+            }
+            updateUI();
+        }
+
+        function createNewCard() {
+            const title = prompt("O que você vai estudar?");
+            if (!title) return;
+            const cat = prompt("Qual a tecnologia/categoria?") || "Geral";
+            
+            tasks.push({
+                id: Date.now().toString(),
+                title: title,
+                desc: 'Consolidação de conceitos práticos.',
+                cat: cat,
+                priority: 'Média',
+                xp: 150,
+                status: 'Para Estudar'
+            });
+            updateUI();
+        }
+
+        function triggerToast(text) {
+            const toast = document.getElementById('notification');
+            document.getElementById('notification-text').innerText = text;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.style.transform = 'translateY(0)', 10);
+            setTimeout(() => {
+                toast.style.transform = 'translateY(-20px)';
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3500);
+        }
+
+        // --- CRONÔMETRO POMODORO ---
+        let timerInterval = null;
+        let timerSeconds = 25 * 60;
+        let currentMode = 'focus';
+
+        function setTimerMode(mode) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            currentMode = mode;
+            timerSeconds = mode === 'focus' ? 25 * 60 : 5 * 60;
+            
+            document.getElementById('mode-focus').className = mode === 'focus' ? 'px-4 py-2 rounded-lg text-xs font-bold bg-purple-600 text-white' : 'px-4 py-2 rounded-lg text-xs font-bold text-slate-400';
+            document.getElementById('mode-break').className = mode === 'break' ? 'px-4 py-2 rounded-lg text-xs font-bold bg-purple-600 text-white' : 'px-4 py-2 rounded-lg text-xs font-bold text-slate-400';
+            
+            updateTimerDisplay();
+            updateTimerButtonIcon(false);
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const s = (timerSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${m}:${s}`;
+        }
+
+        function toggleTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                updateTimerButtonIcon(false);
+            } else {
+                updateTimerButtonIcon(true);
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerInterval = null;
+                        if (currentMode === 'focus') {
+                            const currentSubj = document.getElementById('timer-select-subject').value;
+                            user.totalHours += 0.4; // Adiciona ~25m nas métricas
+                            addHistoryItem(`Foco Concluído: ${currentSubj} (25 min)`);
+                            alert("Ciclo completo! Descanse um pouco.");
+                        }
+                        setTimerMode('focus');
+                        updateUI();
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            setTimerMode(currentMode);
+        }
+
+        function updateTimerButtonIcon(isPlaying) {
+            const btn = document.getElementById('btn-play-pause');
+            btn.innerHTML = isPlaying ? '<i data-lucide="pause" class="w-6 h-6"></i>' : '<i data-lucide="play" class="w-6 h-6 fill-white"></i>';
+            lucide.createIcons();
+        }
+
+        function populateTimerDropdown() {
+            const select = document.getElementById('timer-select-subject');
+            const currentValue = select.value;
+            select.innerHTML = '<option value="Estudos Gerais">-- Selecione a matéria alvo --</option>';
+            tasks.forEach(t => {
+                select.innerHTML += `<option value="${t.title}">${t.cat} - ${t.title}</option>`;
+            });
+            select.value = currentValue;
+        }
+
+        function addHistoryItem(text) {
+            const list = document.getElementById('timer-history-list');
+            const now = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+            list.innerHTML = `<div class="flex justify-between items-center bg-slate-800/30 border border-slate-800 p-3 rounded-xl"><span class="text-slate-300 font-medium">${text}</span><span class="text-slate-500 font-mono">Hoje às ${now}</span></div>` + list.innerHTML;
+        }
+
+        // --- INICIALIZAÇÃO ---
+        addHistoryItem("Sessão inicial de aquecimento configurada");
+        updateUI();
+        lucide.createIcons();
+    </script>
 </body>
 </html>
