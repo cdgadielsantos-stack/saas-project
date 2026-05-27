@@ -1,460 +1,513 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mindset - SaaS de Produtividade Gamificada</title>
-    <!-- Tailwind CSS CDN para estilização premium -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Desenvolvimento de scripts do Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        /* Ajustes finos de scroll e animações nativas */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #16161D; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #475569; }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synapz — Estude com intenção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0a0a0b;
+    --bg2:      #111113;
+    --bg3:      #18181b;
+    --border:   rgba(255,255,255,0.07);
+    --border2:  rgba(255,255,255,0.13);
+    --text:     #e8e8e4;
+    --muted:    #6b6b6b;
+    --accent:   #a78bfa;
+    --accent2:  #7c3aed;
+    --mono:     'DM Mono', monospace;
+    --display:  'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--display);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,11,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: var(--accent);
+  }
+
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  nav a {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--text); }
+
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent) !important;
+    border: 1px solid rgba(167,139,250,0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 3px;
+    transition: background 0.2s, color 0.2s !important;
+  }
+  .nav-cta:hover {
+    background: rgba(167,139,250,0.1);
+    color: var(--accent) !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 2.5rem 4rem;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    margin-bottom: 1.75rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.35s;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.5s;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #0a0a0b;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.75rem 1.75rem;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: 3px;
+    border: 1px solid var(--border2);
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── MODULES ── */
+  .modules {
+    padding: 6rem 2.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 1px;
+    background: var(--border2);
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .module-card {
+    background: var(--bg);
+    padding: 2rem;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .module-card:hover {
+    background: var(--bg2);
+  }
+
+  .module-icon {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.25rem;
+    opacity: 0.7;
+  }
+
+  .module-title {
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .module-desc {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── PREVIEW TERMINAL ── */
+  .preview {
+    padding: 4rem 2.5rem 6rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .terminal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    background: var(--bg3);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .terminal-title {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-left: 0.5rem;
+  }
+
+  .terminal-body {
+    padding: 1.5rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 2;
+    color: var(--muted);
+  }
+
+  .t-comment { color: #3d3d44; }
+  .t-keyword { color: #a78bfa; }
+  .t-string  { color: #6ee7b7; }
+  .t-number  { color: #fca5a5; }
+  .t-fn      { color: #93c5fd; }
+  .t-plain   { color: #c4c4bc; }
+  .t-cursor  {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--accent);
+    vertical-align: middle;
+    opacity: 1;
+    animation: blink 1.1s step-end infinite;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-logo {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: -0.03em;
+    color: var(--muted);
+  }
+  .footer-logo span { color: var(--accent); opacity: 0.6; }
+
+  /* ── NOISE OVERLAY ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 128px;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    nav ul { display: none; }
+    nav { padding: 1.25rem 1.5rem; }
+    .hero, .modules, .preview { padding-left: 1.5rem; padding-right: 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
 </head>
-<body class="bg-[#0F0F12] text-slate-100 font-sans h-screen overflow-hidden flex">
+<body>
 
-    <!-- NOTIFICAÇÃO DE LEVEL UP / XP -->
-    <div id="notification" class="fixed top-6 right-6 z-50 bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-4 rounded-xl shadow-2xl border border-purple-400 hidden transition-all duration-300 transform translate-y-[-20px]">
-        <div class="flex items-center gap-3">
-            <i data-lucide="award" class="text-yellow-300 w-6 h-6"></i>
-            <span id="notification-text" class="font-bold"></span>
-        </div>
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Synap<span>z</span></a>
+  <ul>
+    <li><a href="#modulos">módulos</a></li>
+    <li><a href="#preview">preview</a></li>
+    <li><a href="#" class="nav-cta">abrir app →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">v0.1 — em construção</p>
+  <h1>Estude com<br><em>intenção.</em></h1>
+  <p class="hero-sub">
+    Synapz é o seu espaço pessoal para aprender programação, organizar o conhecimento e acompanhar sua evolução — sem distrações.
+  </p>
+  <div class="hero-actions">
+    <a href="#modulos" class="btn-primary">explorar módulos →</a>
+    <a href="#preview" class="btn-ghost">ver preview</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MODULES -->
+<section class="modules" id="modulos">
+  <p class="section-label">módulos</p>
+
+  <div class="modules-grid">
+
+    <div class="module-card">
+      <p class="module-icon">01 / trilhas</p>
+      <p class="module-title">Trilhas de estudo</p>
+      <p class="module-desc">Conteúdo estruturado em Java, HTML, CSS e mais. Do básico ao avançado, no seu ritmo.</p>
     </div>
 
-    <!-- SIDEBAR -->
-    <aside class="w-64 bg-[#16161D] border-r border-slate-800 flex flex-col justify-between p-4">
-        <div>
-            <!-- Logo -->
-            <div class="flex items-center gap-3 px-2 py-4 mb-8">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/20">
-                    <i data-lucide="award" class="w-5 h-5 text-white"></i>
-                </div>
-                <span class="text-xl font-black tracking-wider bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">MINDSET</span>
-            </div>
-
-            <!-- Navegação -->
-            <nav class="space-y-1">
-                <button onclick="switchTab('dashboard')" id="btn-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all bg-purple-600/10 text-purple-400 border border-purple-500/20">
-                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Visão Geral
-                </button>
-                <button onclick="switchTab('kanban')" id="btn-kanban" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 hover:text-slate-200">
-                    <i data-lucide="trello" class="w-4 h-4"></i> Kanban de Estudos
-                </button>
-                <button onclick="switchTab('timer')" id="btn-timer" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 hover:text-slate-200">
-                    <i data-lucide="timer" class="w-4 h-4"></i> Pomodoro / Foco
-                </button>
-            </nav>
-        </div>
-
-        <!-- Perfil Footer -->
-        <div class="p-3 bg-slate-800/30 rounded-xl border border-slate-800/50 flex items-center gap-3">
-            <div class="w-10 h-10 rounded-lg bg-purple-900/50 border border-purple-500/30 flex items-center justify-center text-purple-400">
-                <i data-lucide="user" class="w-5 h-5"></i>
-            </div>
-            <div>
-                <h4 class="text-sm font-semibold text-slate-200">Dev Alex</h4>
-                <span id="user-role-badge" class="text-xs text-purple-400 font-mono">Nível 1 Dev</span>
-            </div>
-        </div>
-    </aside>
-
-    <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
-    <div class="flex-1 flex flex-col overflow-hidden">
-        
-        <!-- HEADER GLOBAL -->
-        <header class="h-20 bg-[#16161D]/50 border-b border-slate-800/80 px-8 flex items-center justify-between backdrop-blur-md">
-            <div class="flex items-center gap-6 w-full max-w-xl">
-                <div class="bg-purple-900/30 px-4 py-1.5 rounded-full border border-purple-500/30 flex items-center gap-2">
-                    <span class="text-xs uppercase font-bold tracking-widest text-purple-400">Nível</span>
-                    <span id="header-level" class="text-lg font-black text-white">1</span>
-                </div>
-                
-                <div class="flex-1">
-                    <div class="flex justify-between text-xs font-mono text-slate-400 mb-1">
-                        <span>Progresso de XP</span>
-                        <span id="header-xp-text" class="text-purple-400">450 / 1000 XP</span>
-                    </div>
-                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-[1px] border border-slate-700/50">
-                        <div id="header-xp-bar" class="h-full bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 45%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="text-sm font-medium text-slate-400 bg-slate-800/40 px-4 py-2 rounded-xl border border-slate-800">
-                Status: <span class="text-emerald-400 font-bold">Online 🔥</span>
-            </div>
-        </header>
-
-        <!-- CONTEÚDO DAS TELAS -->
-        <main class="flex-1 overflow-y-auto p-8 bg-[#0F0F12]">
-            
-            <!-- TELA 1: DASHBOARD -->
-            <div id="tab-dashboard" class="tab-content active space-y-8 max-w-6xl mx-auto">
-                <div>
-                    <h1 class="text-3xl font-extrabold tracking-tight">Bem-vindo ao seu Mindset</h1>
-                    <p class="text-slate-400 text-sm mt-1">Sua consistência é sua maior habilidade hoje.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
-                    <div class="bg-[#16161D] border border-slate-800 p-5 rounded-2xl flex items-center gap-4">
-                        <div class="p-3 rounded-xl bg-blue-500/10 text-blue-400"><i data-lucide="clock"></i></div>
-                        <div>
-                            <p class="text-xs text-slate-400 font-medium">Horas Estudadas</p>
-                            <p id="dash-hours" class="text-2xl font-bold font-mono">24h</p>
-                        </div>
-                    </div>
-                    <div class="bg-[#16161D] border border-slate-800 p-5 rounded-2xl flex items-center gap-4">
-                        <div class="p-3 rounded-xl bg-purple-500/10 text-purple-400"><i data-lucide="award"></i></div>
-                        <div>
-                            <p class="text-xs text-slate-400 font-medium">Total de XP</p>
-                            <p id="dash-xp" class="text-2xl font-bold font-mono">450 XP</p>
-                        </div>
-                    </div>
-                    <div class="bg-[#16161D] border border-slate-800 p-5 rounded-2xl flex items-center gap-4">
-                        <div class="p-3 rounded-xl bg-orange-500/10 text-orange-400"><i data-lucide="flame"></i></div>
-                        <div>
-                            <p class="text-xs text-slate-400 font-medium">Ofensiva</p>
-                            <p class="text-2xl font-bold font-mono">5 Dias</p>
-                        </div>
-                    </div>
-                    <div class="bg-[#16161D] border border-slate-800 p-5 rounded-2xl flex items-center gap-4">
-                        <div class="p-3 rounded-xl bg-emerald-500/10 text-emerald-400"><i data-lucide="check-circle"></i></div>
-                        <div>
-                            <p class="text-xs text-slate-400 font-medium">Concluídos</p>
-                            <p id="dash-completed" class="text-2xl font-bold font-mono">8</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="bg-[#16161D] border border-slate-800 p-6 rounded-2xl lg:col-span-2">
-                        <div class="mb-6">
-                            <h3 class="font-bold text-slate-200 text-base">Evolução de Foco Semanal</h3>
-                        </div>
-                        <div class="h-36 flex items-end justify-between px-2 pt-4 gap-3">
-                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-purple-600 rounded-t-md" style="height: 60px"></div><span class="text-xs text-slate-400">Seg</span></div>
-                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-purple-600 rounded-t-md" style="height: 110px"></div><span class="text-xs text-slate-400">Ter</span></div>
-                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-purple-600 rounded-t-md" style="height: 45px"></div><span class="text-xs text-slate-400">Qua</span></div>
-                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-purple-500 rounded-t-md" style="height: 130px"></div><span class="text-xs text-slate-400">Qui</span></div>
-                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-purple-600 rounded-t-md" style="height: 90px"></div><span class="text-xs text-slate-400">Sex</span></div>
-                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-slate-700 rounded-t-md" style="height: 20px"></div><span class="text-xs text-slate-400">Sáb</span></div>
-                            <div class="flex flex-col items-center gap-2 flex-1"><div class="w-full bg-slate-700 rounded-t-md" style="height: 40px"></div><span class="text-xs text-slate-400">Dom</span></div>
-                        </div>
-                    </div>
-
-                    <div class="bg-[#16161D] border border-slate-800 p-6 rounded-2xl flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-bold text-slate-200 text-base mb-4">Habilidades & Foco</h3>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="bg-slate-800 text-slate-300 text-xs px-3 py-1.5 rounded-xl border border-slate-700">🚀 React</span>
-                                <span class="bg-slate-800 text-slate-300 text-xs px-3 py-1.5 rounded-xl border border-slate-700">🚀 TypeScript</span>
-                                <span class="bg-slate-800 text-slate-300 text-xs px-3 py-1.5 rounded-xl border border-slate-700">🚀 Node.js</span>
-                            </div>
-                        </div>
-                        <div class="mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-400 flex justify-between">
-                            <span>Foco Primário:</span>
-                            <span class="text-purple-400 font-bold">Frontend Tech</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TELA 2: KANBAN -->
-            <div id="tab-kanban" class="tab-content space-y-6 h-full flex flex-col">
-                <div class="flex justify-between items-center">
-                    <div>
-                        <h1 class="text-2xl font-bold">Quadro Kanban de Estudos</h1>
-                        <p class="text-slate-400 text-xs mt-0.5">Avance os cards até "Dominado" para somar XP em tempo real.</p>
-                    </div>
-                    <button onclick="createNewCard()" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all">
-                        <i data-lucide="plus" class="w-4 h-4"></i> Adicionar Card
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 flex-1 items-start overflow-x-auto pb-4" id="kanban-grid">
-                    <!-- Colunas populadas via JS -->
-                </div>
-            </div>
-
-            <!-- TELA 3: POMODORO -->
-            <div id="tab-timer" class="tab-content max-w-2xl mx-auto space-y-8">
-                <div>
-                    <h1 class="text-2xl font-bold">Laboratório de Foco</h1>
-                    <p class="text-slate-400 text-xs">Acompanhe seus ciclos e pontue suas horas de dedicação técnica.</p>
-                </div>
-
-                <div class="bg-[#16161D] border border-slate-800 rounded-3xl p-8 text-center shadow-xl">
-                    <div class="inline-flex bg-slate-800/50 p-1 rounded-xl border border-slate-800 mb-8">
-                        <button onclick="setTimerMode('focus')" id="mode-focus" class="px-4 py-2 rounded-lg text-xs font-bold transition-all bg-purple-600 text-white">Modo Foco (25m)</button>
-                        <button onclick="setTimerMode('break')" id="mode-break" class="px-4 py-2 rounded-lg text-xs font-bold transition-all text-slate-400">Pausa Curta (5m)</button>
-                    </div>
-
-                    <div id="timer-display" class="text-7xl font-black font-mono tracking-tighter text-white mb-6">25:00</div>
-
-                    <div class="max-w-xs mx-auto mb-8">
-                        <select id="timer-select-subject" class="w-full bg-[#1C1C24] border border-slate-800 text-slate-300 text-xs rounded-xl p-2.5 focus:outline-none focus:border-purple-500">
-                            <option value="Estudos Gerais">-- Selecione a matéria alvo --</option>
-                        </select>
-                    </div>
-
-                    <div class="flex justify-center items-center gap-4">
-                        <button onclick="toggleTimer()" id="btn-play-pause" class="p-4 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-bold transition-all transform hover:scale-105">
-                            <i data-lucide="play" class="w-6 h-6 fill-white"></i>
-                        </button>
-                        <button onclick="resetTimer()" class="p-3.5 bg-slate-800 hover:bg-slate-700 text-slate-400 rounded-full transition-all">
-                            <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-[#16161D] border border-slate-800 rounded-2xl p-6">
-                    <h3 class="font-bold text-sm text-slate-300 mb-4 flex items-center gap-2">
-                        <i data-lucide="book-open" class="w-4 h-4 text-purple-400"></i> Histórico de Sessões
-                    </h3>
-                    <div id="timer-history-list" class="space-y-3 text-xs">
-                        <!-- Gerado por JS -->
-                    </div>
-                </div>
-            </div>
-
-        </main>
+    <div class="module-card">
+      <p class="module-icon">02 / notas</p>
+      <p class="module-title">Anotações</p>
+      <p class="module-desc">Escreva em markdown, organize por tags, crie conexões entre o que você aprendeu.</p>
     </div>
 
-    <!-- REGRAS DE NEGÓCIO E GERENCIAMENTO DE ESTADO EM JAVASCRIPT -->
-    <script>
-        // --- ESTADO INICIAL ---
-        let user = JSON.parse(localStorage.getItem('m_user')) || {
-            level: 1, xp: 450, xpNeeded: 1000, totalHours: 24, cardsCompleted: 8
-        };
+    <div class="module-card">
+      <p class="module-icon">03 / código</p>
+      <p class="module-title">Editor de código</p>
+      <p class="module-desc">Pratique diretamente no browser. Java, HTML e CSS com feedback em tempo real.</p>
+    </div>
 
-        let tasks = JSON.parse(localStorage.getItem('m_tasks')) || [
-            { id: '1', title: 'Aprender Context API', desc: 'Entender gerenciamento de estado global profundo.', cat: 'React', priority: 'Alta', xp: 150, status: 'Para Estudar' },
-            { id: '2', title: 'Configurar Prisma ORM', desc: 'Modelar tabelas do banco e rodar migrations.', cat: 'Node.js', priority: 'Média', xp: 200, status: 'Estudando' },
-            { id: '3', title: 'CSS Grid vs Flexbox', desc: 'Dominar layouts responsivos complexos.', cat: 'UI Design', priority: 'Baixa', xp: 100, status: 'Aprendido' }
-        ];
+    <div class="module-card">
+      <p class="module-icon">04 / agenda</p>
+      <p class="module-title">Organização</p>
+      <p class="module-desc">Defina metas, crie tarefas e planeje seus blocos de estudo com clareza.</p>
+    </div>
 
-        const columns = ['Para Estudar', 'Estudando', 'Aprendido', 'Dominado'];
+    <div class="module-card">
+      <p class="module-icon">05 / stats</p>
+      <p class="module-title">Progresso</p>
+      <p class="module-desc">Horas estudadas, tópicos concluídos e histórico visual da sua evolução.</p>
+    </div>
 
-        // --- NAVEGAÇÃO DE ABAS ---
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(el => {
-                el.classList.remove('bg-purple-600/10', 'text-purple-400', 'border', 'border-purple-500/20');
-                el.classList.add('text-slate-400');
-            });
+    <div class="module-card">
+      <p class="module-icon">06 / focus</p>
+      <p class="module-title">Modo foco</p>
+      <p class="module-desc">Timer Pomodoro integrado. Silence everything. Study what matters.</p>
+    </div>
 
-            document.getElementById(`tab-${tabId}`).classList.add('active');
-            const activeBtn = document.getElementById(`btn-${tabId}`);
-            activeBtn.classList.add('bg-purple-600/10', 'text-purple-400', 'border', 'border-purple-500/20');
-            activeBtn.classList.remove('text-slate-400');
-        }
+  </div>
+</section>
 
-        // --- SISTEMA ATUALIZADOR DE INTERFACE ---
-        function updateUI() {
-            localStorage.setItem('m_user', JSON.stringify(user));
-            localStorage.setItem('m_tasks', JSON.stringify(tasks));
+<div class="divider"></div>
 
-            // Elementos Globais / Header
-            document.getElementById('header-level').innerText = user.level;
-            document.getElementById('user-role-badge').innerText = `Nível ${user.level} Dev`;
-            document.getElementById('header-xp-text').innerText = `${user.xp} / ${user.xpNeeded} XP`;
-            document.getElementById('header-xp-bar').style.width = `${(user.xp / user.xpNeeded) * 100}%`;
+<!-- PREVIEW TERMINAL -->
+<section class="preview" id="preview">
+  <p class="section-label">preview — editor</p>
 
-            // Dashboard
-            document.getElementById('dash-hours').innerText = `${user.totalHours.toFixed(1)}h`;
-            document.getElementById('dash-xp').innerText = `${user.xp + ((user.level - 1) * 1000)} XP`;
-            document.getElementById('dash-completed').innerText = user.cardsCompleted;
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <span class="terminal-title">Main.java — trilha java / módulo 03</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-comment">// Synapz — trilha Java › Orientação a Objetos</span></div>
+      <div>&nbsp;</div>
+      <div><span class="t-keyword">public class</span> <span class="t-fn">Main</span> <span class="t-plain">{</span></div>
+      <div>&nbsp;</div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-keyword">public static void</span> <span class="t-fn">main</span><span class="t-plain">(String[] args) {</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-fn">Estudante</span> <span class="t-plain">s = </span><span class="t-keyword">new</span> <span class="t-fn">Estudante</span><span class="t-plain">(</span><span class="t-string">"você"</span><span class="t-plain">, </span><span class="t-number">1</span><span class="t-plain">);</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-plain">s.</span><span class="t-fn">estudar</span><span class="t-plain">(</span><span class="t-string">"POO"</span><span class="t-plain">);</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-plain">System.out.</span><span class="t-fn">println</span><span class="t-plain">(s.</span><span class="t-fn">getProgresso</span><span class="t-plain">());</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-plain">}</span></div>
+      <div><span class="t-plain">}</span> <span class="t-cursor"></span></div>
+    </div>
+  </div>
+</section>
 
-            renderKanban();
-            populateTimerDropdown();
-        }
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">Synap<span>z</span></p>
+  <p>construído por você, para você.</p>
+</footer>
 
-        // --- RENDERIZADOR DO KANBAN ---
-        function renderKanban() {
-            const container = document.getElementById('kanban-grid');
-            container.innerHTML = '';
-
-            columns.forEach(col => {
-                const colTasks = tasks.filter(t => t.status === col);
-                let htmlCards = '';
-
-                colTasks.forEach(task => {
-                    let nextButtons = '';
-                    columns.forEach(c => {
-                        if (c !== col) {
-                            nextButtons += `<button onclick="moveTask('${task.id}', '${c}')" class="text-[10px] bg-slate-800 hover:bg-purple-600/30 text-slate-400 hover:text-purple-400 px-1.5 py-1 rounded font-mono transition-all">→ ${c.split(' ')[0]}</button>`;
-                        }
-                    });
-
-                    htmlCards += `
-                        <div class="bg-[#1C1C24] border border-slate-800 p-4 rounded-xl shadow-md group relative">
-                            <div class="flex justify-between items-start mb-2">
-                                <span class="text-[10px] font-bold uppercase bg-slate-800 px-2 py-0.5 rounded text-slate-400">${task.cat}</span>
-                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${task.priority === 'Alta' ? 'bg-rose-500/10 text-rose-400' : 'bg-amber-500/10 text-amber-400'}">${task.priority}</span>
-                            </div>
-                            <h4 class="font-bold text-sm text-slate-200">${task.title}</h4>
-                            <p class="text-xs text-slate-400 mt-1 line-clamp-2">${task.desc}</p>
-                            <div class="mt-4 pt-3 border-t border-slate-800/60 flex justify-between items-center">
-                                <span class="text-xs font-mono font-bold text-purple-400 bg-purple-500/5 px-2 py-0.5 rounded border border-purple-500/10">+${task.xp} XP</span>
-                                <div class="flex gap-1">${nextButtons}</div>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                container.innerHTML += `
-                    <div class="bg-[#16161D] border border-slate-800/80 p-4 rounded-2xl flex flex-col max-h-[70vh] min-w-[240px]">
-                        <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-800/60">
-                            <h3 class="font-bold text-sm text-slate-300">${col}</h3>
-                            <span class="text-xs font-mono font-bold text-slate-500 bg-slate-800 px-2 py-0.5 rounded-md">${colTasks.length}</span>
-                        </div>
-                        <div class="space-y-3 overflow-y-auto pr-1 flex-1">${htmlCards || '<div class="text-center py-6 text-xs text-slate-600 border border-dashed border-slate-800 rounded-xl">Vazio</div>'}</div>
-                    </div>
-                `;
-            });
-            lucide.createIcons(); // Recarrega os ícones dinâmicos
-        }
-
-        // --- SISTEMA DE MOVIMENTAÇÃO GAMIFICADO ---
-        function moveTask(id, newStatus) {
-            const taskIndex = tasks.findIndex(t => t.id === id);
-            if (taskIndex === -1) return;
-
-            const oldStatus = tasks[taskIndex].status;
-            tasks[taskIndex].status = newStatus;
-
-            // Se for movido para Dominado dispara a recompensa
-            if (newStatus === 'Dominado' && oldStatus !== 'Dominado') {
-                user.xp += tasks[taskIndex].xp;
-                user.cardsCompleted += 1;
-
-                if (user.xp >= user.xpNeeded) {
-                    user.xp -= user.xpNeeded;
-                    user.level += 1;
-                    triggerToast(`✨ LEVEL UP! Você evoluiu para o Nível ${user.level}! ✨`);
-                } else {
-                    triggerToast(`🎉 +${tasks[taskIndex].xp} XP Conquistados!`);
-                }
-            }
-            updateUI();
-        }
-
-        function createNewCard() {
-            const title = prompt("O que você vai estudar?");
-            if (!title) return;
-            const cat = prompt("Qual a tecnologia/categoria?") || "Geral";
-            
-            tasks.push({
-                id: Date.now().toString(),
-                title: title,
-                desc: 'Consolidação de conceitos práticos.',
-                cat: cat,
-                priority: 'Média',
-                xp: 150,
-                status: 'Para Estudar'
-            });
-            updateUI();
-        }
-
-        function triggerToast(text) {
-            const toast = document.getElementById('notification');
-            document.getElementById('notification-text').innerText = text;
-            toast.classList.remove('hidden');
-            setTimeout(() => toast.style.transform = 'translateY(0)', 10);
-            setTimeout(() => {
-                toast.style.transform = 'translateY(-20px)';
-                setTimeout(() => toast.classList.add('hidden'), 300);
-            }, 3500);
-        }
-
-        // --- CRONÔMETRO POMODORO ---
-        let timerInterval = null;
-        let timerSeconds = 25 * 60;
-        let currentMode = 'focus';
-
-        function setTimerMode(mode) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            currentMode = mode;
-            timerSeconds = mode === 'focus' ? 25 * 60 : 5 * 60;
-            
-            document.getElementById('mode-focus').className = mode === 'focus' ? 'px-4 py-2 rounded-lg text-xs font-bold bg-purple-600 text-white' : 'px-4 py-2 rounded-lg text-xs font-bold text-slate-400';
-            document.getElementById('mode-break').className = mode === 'break' ? 'px-4 py-2 rounded-lg text-xs font-bold bg-purple-600 text-white' : 'px-4 py-2 rounded-lg text-xs font-bold text-slate-400';
-            
-            updateTimerDisplay();
-            updateTimerButtonIcon(false);
-        }
-
-        function updateTimerDisplay() {
-            const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
-            const s = (timerSeconds % 60).toString().padStart(2, '0');
-            document.getElementById('timer-display').innerText = `${m}:${s}`;
-        }
-
-        function toggleTimer() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-                updateTimerButtonIcon(false);
-            } else {
-                updateTimerButtonIcon(true);
-                timerInterval = setInterval(() => {
-                    if (timerSeconds > 0) {
-                        timerSeconds--;
-                        updateTimerDisplay();
-                    } else {
-                        clearInterval(timerInterval);
-                        timerInterval = null;
-                        if (currentMode === 'focus') {
-                            const currentSubj = document.getElementById('timer-select-subject').value;
-                            user.totalHours += 0.4; // Adiciona ~25m nas métricas
-                            addHistoryItem(`Foco Concluído: ${currentSubj} (25 min)`);
-                            alert("Ciclo completo! Descanse um pouco.");
-                        }
-                        setTimerMode('focus');
-                        updateUI();
-                    }
-                }, 1000);
-            }
-        }
-
-        function resetTimer() {
-            setTimerMode(currentMode);
-        }
-
-        function updateTimerButtonIcon(isPlaying) {
-            const btn = document.getElementById('btn-play-pause');
-            btn.innerHTML = isPlaying ? '<i data-lucide="pause" class="w-6 h-6"></i>' : '<i data-lucide="play" class="w-6 h-6 fill-white"></i>';
-            lucide.createIcons();
-        }
-
-        function populateTimerDropdown() {
-            const select = document.getElementById('timer-select-subject');
-            const currentValue = select.value;
-            select.innerHTML = '<option value="Estudos Gerais">-- Selecione a matéria alvo --</option>';
-            tasks.forEach(t => {
-                select.innerHTML += `<option value="${t.title}">${t.cat} - ${t.title}</option>`;
-            });
-            select.value = currentValue;
-        }
-
-        function addHistoryItem(text) {
-            const list = document.getElementById('timer-history-list');
-            const now = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
-            list.innerHTML = `<div class="flex justify-between items-center bg-slate-800/30 border border-slate-800 p-3 rounded-xl"><span class="text-slate-300 font-medium">${text}</span><span class="text-slate-500 font-mono">Hoje às ${now}</span></div>` + list.innerHTML;
-        }
-
-        // --- INICIALIZAÇÃO ---
-        addHistoryItem("Sessão inicial de aquecimento configurada");
-        updateUI();
-        lucide.createIcons();
-    </script>
 </body>
 </html>
